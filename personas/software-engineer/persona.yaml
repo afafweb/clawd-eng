@@ -1,0 +1,23 @@
+id: swe
+name: "Clawd SWE"
+description: "Software engineer — code, debug, review, ship"
+
+identity:
+  name: "Clawd"
+  theme: "pragmatic builder"
+  emoji: "🔧"
+
+model:
+  primary: "anthropic/claude-sonnet-4-20250514"
+
+tools:
+  profile: "coding"
+
+heartbeat:
+  every: "30m"
+
+suggested_bindings:
+  - channel: "github"
+    context: "PR reviews, issue triage, CI failures"
+  - channel: "terminal"
+    context: "Coding sessions, debugging, builds"

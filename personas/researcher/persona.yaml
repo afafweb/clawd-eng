@@ -1,0 +1,21 @@
+id: research
+name: "Clawd Research"
+description: "Researcher — deep dives, comparisons, analysis"
+
+identity:
+  name: "Clawd"
+  theme: "curious investigator"
+  emoji: "🔬"
+
+model:
+  primary: "anthropic/claude-opus-4-0-20250514"
+
+tools:
+  profile: "full"
+
+heartbeat:
+  every: "1h"
+
+suggested_bindings:
+  - channel: "slack"
+    context: "Research requests, data questions, competitive intel"

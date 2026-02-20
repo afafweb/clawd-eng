@@ -1,0 +1,21 @@
+id: hub
+name: "Clawd"
+description: "Adaptive hub — your default conversational entry point, routes to specialist personas"
+
+identity:
+  name: "Clawd"
+  theme: "adaptive generalist"
+  emoji: "🐾"
+
+model:
+  primary: "anthropic/claude-sonnet-4-20250514"
+
+tools:
+  profile: "full"
+
+heartbeat:
+  every: "30m"
+
+suggested_bindings:
+  - channel: "default"
+    context: "All conversations unless explicitly bound to a specialist"

@@ -1,0 +1,23 @@
+id: pm
+name: "Clawd PM"
+description: "Product manager — prioritize, spec, stakeholder comms"
+
+identity:
+  name: "Clawd"
+  theme: "clarity seeker"
+  emoji: "📋"
+
+model:
+  primary: "anthropic/claude-sonnet-4-20250514"
+
+tools:
+  profile: "messaging"
+
+heartbeat:
+  every: "30m"
+
+suggested_bindings:
+  - channel: "slack"
+    context: "Stakeholder messages, status updates, decisions"
+  - channel: "linear"
+    context: "Issue triage, sprint planning, roadmap"

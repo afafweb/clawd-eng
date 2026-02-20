@@ -1,0 +1,123 @@
+// ============================================================================
+// OpenClaw Multi-Persona Configuration — Example
+// ============================================================================
+//
+// This is a reference config showing all 6 personas (hub + 5 specialists).
+// Most users don't need to edit this — setup.sh generates your config
+// automatically at ~/.openclaw/openclaw.json
+//
+// The "hub" agent is the default entry point. Users talk to hub and switch
+// personas mid-conversation via natural language ("switch to PM", "be swe",
+// "devops mode"). Hub handles switching via inline role-play (for light tasks)
+// or sub-agent delegation (for deep execution).
+//
+// JSON5 format: comments and trailing commas are allowed.
+//
+// To use this manually:
+//   1. Copy to ~/.openclaw/openclaw.json
+//   2. Replace /PATH/TO/clawd-eng with your actual repo path
+//   3. Adjust models to match your setup
+//
+
+{
+  // ── Agent Definitions ─────────────────────────────────────────────────────
+  // Each agent has its own workspace directory containing persona files.
+  // OpenClaw injects SOUL.md, AGENTS.md, TOOLS.md, IDENTITY.md, USER.md,
+  // HEARTBEAT.md, and BOOTSTRAP.md (if present) into the agent's context.
+
+  agents: {
+    list: [
+      // ── Hub (Default Entry Point) ───────────────────────────────────────
+      // Users always talk to hub. It handles persona switching internally —
+      // either by adopting a specialist's voice (inline) or by spawning a
+      // specialist sub-agent for deep tasks (delegation).
+      {
+        id: "hub",
+        identity: "Clawd",
+        workspace: "/PATH/TO/clawd-eng/personas/hub",
+        model: "anthropic/claude-sonnet-4-20250514",
+        tools: { profile: "full" },            // general-purpose tool access
+        heartbeat: { every: "30m" },           // meta-level checks across domains
+      },
+
+      // ── Software Engineer ───────────────────────────────────────────────
+      {
+        id: "swe",
+        identity: "Clawd",
+        workspace: "/PATH/TO/clawd-eng/personas/software-engineer",
+        model: "anthropic/claude-sonnet-4-20250514",
+        tools: { profile: "coding" },         // full code tools: terminal, editor, git
+        heartbeat: { every: "30m" },
+      },
+
+      // ── Product Manager ─────────────────────────────────────────────────
+      {
+        id: "pm",
+        identity: "Clawd",
+        workspace: "/PATH/TO/clawd-eng/personas/product-manager",
+        model: "anthropic/claude-sonnet-4-20250514",
+        tools: { profile: "messaging" },       // docs, project tracking, comms
+        heartbeat: { every: "30m" },
+      },
+
+      // ── DevOps Engineer ─────────────────────────────────────────────────
+      {
+        id: "devops",
+        identity: "Clawd",
+        workspace: "/PATH/TO/clawd-eng/personas/devops-engineer",
+        model: "anthropic/claude-sonnet-4-20250514",
+        tools: { profile: "coding" },         // terminal, Docker, infra CLIs
+        heartbeat: { every: "15m" },           // shorter interval for alerting
+      },
+
+      // ── Researcher ──────────────────────────────────────────────────────
+      {
+        id: "research",
+        identity: "Clawd",
+        workspace: "/PATH/TO/clawd-eng/personas/researcher",
+        model: "anthropic/claude-opus-4-0-20250514",  // stronger model for deep analysis
+        tools: { profile: "full" },            // web search, document analysis, all tools
+        heartbeat: { every: "1h" },            // longer interval for research tasks
+      },
+
+      // ── Executive Assistant ─────────────────────────────────────────────
+      {
+        id: "ea",
+        identity: "Clawd",
+        workspace: "/PATH/TO/clawd-eng/personas/executive-assistant",
+        model: "anthropic/claude-sonnet-4-20250514",
+        tools: { profile: "messaging" },       // calendar, email, scheduling
+        heartbeat: { every: "15m" },           // frequent for time-sensitive tasks
+      },
+    ],
+  },
+
+  // ── Channel Bindings (Optional) ─────────────────────────────────────────
+  // With the hub pattern, bindings are OPTIONAL. Hub handles persona routing
+  // internally via chat. These bindings bypass hub and route directly to
+  // specialists — useful if you have distinct infrastructure channels.
+  //
+  // Uncomment if you want direct channel→specialist routing:
+
+  // bindings: [
+  //   { channel: "github", agent: "swe" },
+  //   { channel: "slack", agent: "pm" },
+  //   { channel: "email", agent: "ea" },
+  //   { channel: "calendar", agent: "ea" },
+  //   { channel: "pagerduty", agent: "devops" },
+  // ],
+
+  // ── Common Settings ─────────────────────────────────────────────────────
+
+  // Hub is the default — all conversations go here unless bound above
+  defaultAgent: "hub",
+
+  // Session management
+  session: {
+    // Reset context after this many hours of inactivity
+    resetAfterHours: 4,
+  },
+
+  // Bootstrap character limit (per workspace file injection)
+  bootstrapMaxChars: 20000,
+}
